@@ -37,9 +37,15 @@ basic.showLeds(`
 ## Dein Haustier freut sich
 Dein Haustier freut sich riesig, wenn es aufwacht und dich sieht!
 Um dir seine Freude zu zeigen, soll es abwechselnd ein lächelndes Gesicht und ein Herz anzeigen.
-Öffne ``||basic:Grundlagen||`` und nutze zweimal den Block ``||basic:zeige Symbol||``.
 
+## Dein Haustier freut sich
+Öffne ``||basic:Grundlagen||`` und nutze zweimal den Block ``||basic:zeige Symbol||``.
 Wähle ein lächelndes Gesicht und ein Herz aus.
+
+## Dein Haustier freut sich
+Auf dem micro:bit siehst du das Gesicht noch nicht.  
+Du musst erst einstellen, wann man das Gesicht sieht. 
+Ziehe die Gesichter in den Block ``||basic:beim Start||`` 
 
 ```blocks
 basic.showIcon(IconNames.Happy)
@@ -47,7 +53,7 @@ basic.showIcon(IconNames.Heart)
 ```
 ## Probiere es aus!
 Verbinde den micro:bit und lade dein Programm herunter. 
-Beobachte dein Haustier. Zeigt es sein Gesicht?
+Beobachte dein Haustier. Zeigt es seine Gesichter? In welcher Reihenfolge werden die Gesichter angezeigt?
 
 ## Dein Haustier freut sich riesig
 
