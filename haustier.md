@@ -188,8 +188,12 @@ Dein Haustier möchte sich aber auch freuen, wenn du es streichelst!
 Auf dem micro:bit befindet sich oben ein goldenes Logo. Der micro:bit kann erkennen, wenn du dieses Logo berührst.
 Das wollen wir nutzen, um unser Haustier zu streicheln.
 
-## Haustier streicheln
-Öffne ``||input:Eingabe||`` und suche den Block ``||input:wenn Logo berührt||``.
+## Programmieren: Haustier streicheln
+Öffne ``||input:Eingabe||`` und suche den Block ``||input:wenn Logo gedrückt||``.
+Klicke auf den kleinen Pfeil neben „gedrückt“ und wähle „berührt“ aus.
+Jetzt reagiert dein Haustier bereits, wenn du das goldene Logo berührst.
+
+## Programmieren: Haustier streicheln
 Ziehe die Schleife mit den beiden Symbolen aus dem Block ``||basic:beim Start||`` in den neuen Block.
 
 ```blocks
@@ -216,8 +220,8 @@ Jetzt kannst du dein Haustier jederzeit glücklich machen, indem du es streichel
 Dein Haustier mag es nicht nur, gestreichelt zu werden. Es ist auch ganz schön kitzelig!
 Wenn du Knopf A drückst, soll dein Haustier anfangen zu kichern.
 
-## Kitzeln programmieren
-Öffne ``||input:Eingabe||`` und suche den Block ``||input:wenn Knopf A gedrückt||``.
+## Programmieren: Haustier kitzeln
+Öffne ``||input:Eingabe||`` und suche den Block ``||input:wenn Knopf A geklickt||``.
 Öffne anschließend ``||music:Musik||`` und suche den Block zum Abspielen eines Geräuschs.
 Wähle das Geräusch „Kichern“ aus.
 
@@ -229,7 +233,7 @@ input.onButtonPressed(Button.A, function () {
 
 ## Wenn ... dann ...
 Dein Haustier macht genau das, was du programmierst. Du legst dabei nicht nur fest, **was** dein Haustier macht, sondern auch, **wann** es etwas macht.
-Stell dir den Block ``||input:wenn Knopf A gedrückt||`` wie eine Kiste mit Anweisungen vor.
+Stell dir den Block ``||input:wenn Knopf A geklickt||`` wie eine Kiste mit Anweisungen vor.
 Solange du Knopf A nicht drückst, wartet der micro:bit.
 Sobald du Knopf A drückst, führt der micro:bit alle Anweisungen in der Kiste nacheinander aus – von oben nach unten.
 Drückst du Knopf A erneut, werden die Anweisungen noch einmal ausgeführt.
@@ -238,9 +242,9 @@ Drückst du Knopf A erneut, werden die Anweisungen noch einmal ausgeführt.
 In die Kiste  ``||input:wenn Knopf A gedrückt||`` kannst du mehrere Anweisungen hineinpacken.
 Dein Haustier führt die Anweisungen nacheinander aus.
 
-## Grimasse programmieren
+## Programmieren: Grimasse
 Dein Haustier soll beim Kitzeln nicht nur kichern, sondern auch eine Grimasse schneiden.
-Packe den Block ``||basic:zeige LEDs||`` ganz oben in die Kiste ``||input:wenn Knopf A gedrückt||``.
+Öffne ``||basic:Grundlagen||`` und suche den Block ``||basic:zeige LEDs||``. Packe ihn  ganz oben in die Kiste ``||input:wenn Knopf A gedrückt||``.
 Tippe die Kästchen an und gestalte eine Grimasse.
 
 ```blocks
@@ -257,3 +261,64 @@ Dein Haustier kann nun unterschiedlich auf dich reagieren.
 - Was passiert, wenn du dein Haustier kitzelst und Knopf A drückst?
 
 Du kannst deinem Haustier beibringen, auf unterschiedliche Eingaben unterschiedlich zu reagieren.
+
+## Sortiere deinen Codebereich
+In deinem Codebereich liegen jetzt verschiedene Blöcke. Manche Blöcke hängen aneinander. Das ist ein Programm. 
+Ordne die Programme im Codebereich, sodass du sie gut unterscheiden kannst. 
+Lösch alle Blöcke, die du nicht mehr brauchst.
+
+## Dein Haustier bekommt eine besondere Fähigkeit
+Dein Haustier kann bereits blinzeln, sich freuen und kichern. Aber jedes Haustier ist einzigartig!
+Jetzt bist du gefragt: Welche besondere Fähigkeit soll dein Haustier bekommen?
+
+Vielleicht kann es ...
+- tanzen, wenn du es schüttelst.
+- sich erschrecken, wenn du laut klatschst.
+- singen, wenn du Knopf B drückst.
+- Kunststücke machen, wenn du es zur Seite neigst.
+
+Natürlich kannst du dir auch eine ganz eigene Fähigkeit ausdenken!
+
+## Programmieren: Du entscheidest
+Entdecke dazu die neuen Blöcke unter ``||input:Eingabe||``, ``||basic:Grundlagen||`` und ``||music:Musik||``.
+
+Überlege dir:
+
+- **Wann** soll dein Haustier etwas machen?
+- **Was** soll dein Haustier machen?
+- **Wie oft** soll es etwas machen?
+
+Programmiere deine Idee und probiere sie aus!
+
+```ghost
+input.onGesture(Gesture.Shake, function () {})
+input.onGesture(Gesture.TiltLeft, function () {})
+input.onGesture(Gesture.TiltRight, function () {})
+input.onSound(DetectedSound.Loud, function () {})
+input.onButtonPressed(Button.B, function () {})
+input.onButtonPressed(Button.AB, function () {})
+input.onLogoEvent(TouchButtonEvent.Touched, function () {})
+basic.showIcon(IconNames.Happy)
+basic.showLeds(`
+    . . . . .
+    . . . . .
+    . . . . .
+    . . . . .
+    . . . . .
+`)
+basic.showString("Hallo")
+basic.showNumber(5)
+basic.clearScreen()
+basic.pause(1000)
+soundExpression.giggle.playUntilDone()
+music.playTone(262, music.beat(BeatFraction.Whole))
+for (let index = 0; index < 5; index++) {}
+basic.forever(function () {})
+```
+
+## Dein Haustier
+Dein digitales Haustier ist erstmal fertig!
+Wenn es neue Fähigkeiten bekommen soll, kannst du sie hier programmieren.
+Im Moment besteht dein Haustier nur aus dem micro:bit. 
+Aus einem Pappbecher oder anderen Materialien kannst du ihm einen Körper bauen.
+
