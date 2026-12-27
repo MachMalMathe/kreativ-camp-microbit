@@ -1,0 +1,13 @@
+{
+    "name": "kreativ-camp-microbit",
+    "version": "0.0.1",
+    "description": "Mein digitales Haustier",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "README.md",
+        "haustier.md"
+    ],
+    "public": true
+}
