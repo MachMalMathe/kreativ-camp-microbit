@@ -1,5 +1,5 @@
 # Mein digitales Haustier – Teil 2
-
+### @explicitHints true
 ## Dein Haustier braucht dich!
 Dein Haustier kann bereits blinzeln, sich freuen, kichern und vielleicht sogar besondere Kunststücke machen.
 
@@ -139,7 +139,24 @@ if (input.lightLevel() < 50) {
     basic.pause(2000)
 }
 ```
+## Programmieren: Schlafgeräusche
+Dein Haustier weiß jetzt was es tun soll, wenn es dunkel ist. Es weiß aber noch nicht, wann es die Helligkeit überprüfen soll.
 
+Dein Haustier soll nicht nur einmal überprüfen, ob es hell oder dunkel ist. Es soll die Helligkeit **immer wieder** überprüfen.
+
+#### ~ tutorialhint
+
+Ziehe deine Wenn-dann-sonst-Kiste in die Kiste ``||basic:dauerhaft||``. So wird die Helligkeit dauerhaft, **immer wieder**, überprüft.
+
+Entferne den Block, mit dem du bisher die Lichtstärke als Zahl angezeigt hast.
+
+## Probiere es aus!
+Verbinde den micro:bit und lade dein Programm herunter.
+
+- Welche Zahl wird angezeigt, wenn der micro:bit auf dem Tisch liegt?
+- Was passiert, wenn du die LEDs mit deiner Hand abdeckst?
+- Was passiert, wenn du den micro:bit ins Licht hältst?
+  
 ## Programmieren: Aufwachen
 Wenn es wieder hell wird, soll dein Haustier seine Augen öffnen.
 
