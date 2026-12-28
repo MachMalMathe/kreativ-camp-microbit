@@ -39,7 +39,7 @@ basic.forever(function () {
     basic.showNumber(input.lightLevel())
 })
 ```
-#### ~
+####
 
 ## Probiere es aus!
 Verbinde den micro:bit und lade dein Programm herunter.
@@ -76,6 +76,16 @@ Mit diesem Block kannst du zwei Werte miteinander vergleichen.
 
 Setze den Block ``||input:Lichtstärke||`` auf die linke Seite und die Zahl 50 auf die rechte Seite.
 
+#### ~ tutorialhint
+```blocks
+basic.forever(function () {
+if (input.lightLevel() = 50) {
+
+}
+})
+```
+####
+
 ## Programmieren: Wenn ... dann ...
 Klicke auf den kleinen Pfeil neben dem Gleichheitszeichen und wähle das **Kleiner-als-Zeichen (<)** aus.
 
@@ -83,22 +93,26 @@ Setze den Vergleichsblock anschließend als Bedingung in die Kiste ``||logic:wen
 
 #### ~ tutorialhint
 ```blocks
+basic.forever(function () {
 if (input.lightLevel() < 50) {
 
 }
+})
 ```
-#### ~
+####
 
 ## Programmieren: Dein Haustier schläft ein
 Wenn die Bedingung erfüllt ist, soll dein Haustier seine Augen schließen.
 In die Wenn-dann-Kiste musst du die Anweisung einfügen, dass dein Haustier die Augen schließt.
 
-## Programmieren: Dein Haustier schläft ein
+Hast du eine Idee, wie das geht? 
+Tippe auf die Glühbirne, wenn du Hilfe brauchst. 
+
+#### ~ tutorialhint
 Öffne ``||basic:Grundlagen||`` und nutze den Block ``||basic:zeige LEDs||``.
 
 Gestalte das Gesicht deines schlafenden Haustiers und ziehe es in die Wenn-dann-Kiste.
 
-#### ~ tutorialhint
 ```blocks
 if (input.lightLevel() < 50) {
     basic.showLeds(`
@@ -110,7 +124,7 @@ if (input.lightLevel() < 50) {
         `)
 }
 ```
-#### ~
+#### 
 
 ## Programmieren: Schlafgeräusche
 Dein Haustier schläft tief und fest. Das soll man nicht nur sehen, sondern auch hören können!
@@ -134,7 +148,7 @@ if (input.lightLevel() < 50) {
     soundExpression.yawn.playUntilDone()
 }
 ```
-#### ~
+####
 ## Programmieren: Schlafgeräusche
 Damit dein Haustier nicht ununterbrochen Geräusche macht, soll es zwischen den Geräuschen zwei Sekunden warten.
 
@@ -163,7 +177,7 @@ if (input.lightLevel() < 50) {
     basic.pause(2000)
 }
 ```
-#### ~
+####
 ## Programmieren: Helligkeit überprüfen
 Dein Haustier weiß jetzt was es tun soll, wenn es dunkel ist. Es weiß aber noch nicht, wann es die Helligkeit überprüfen soll.
 Dein Haustier soll nicht nur einmal überprüfen, ob es hell oder dunkel ist. Es soll die Helligkeit **immer wieder** überprüfen.
@@ -189,7 +203,8 @@ basic.forever(function () {
         basic.pause(2000)
     })
 ```
-#### ~
+#### 
+
 ## Probiere es aus!
 Teste die Simulation des micro:bits. Funktioniert dein Programm so wie du es möchtest?
   
@@ -230,7 +245,7 @@ if (input.lightLevel() < 50) {
         `)
 }
 ```
-#### ~
+####
 ## Probiere es aus!
 Verbinde den micro:bit und lade dein Programm herunter.
 
@@ -247,6 +262,29 @@ Beachte: Dein Haustier überprüft die Helligkeit erst wieder, wenn es sein Schl
 ## Programmieren: Schlafmütze oder Nachteule?
 Manche Haustiere werden schon früh müde. Andere bleiben noch lange wach.
 Entscheide selbst, **wie dunkel es sein muss**, damit dein Haustier einschläft.
+
+#### ~ tutorialhint
+
+Schau dir die Bedingung in deiner Wenn-dann-sonst-Kiste an.
+
+Bisher schläft dein Haustier ein, wenn die Lichtstärke kleiner als 50 ist.
+
+```blocks
+if (input.lightLevel() < 50) {
+
+} else {
+
+}
+```
+
+Verändere die Zahl 50.
+
+- Welche Zahl musst du wählen, damit dein Haustier schon einschläft, wenn es noch etwas heller ist?
+- Welche Zahl musst du wählen, damit dein Haustier erst einschläft, wenn es besonders dunkel ist?
+
+Probiere verschiedene Werte aus.
+
+####
 
 ## Programmieren: Lautstärke
 Auch beim Schlafen ist jedes Haustier anders. Manche schnarchen laut, andere machen nur leise Geräusche.
@@ -269,4 +307,45 @@ soundExpression.yawn.playUntilDone()
 
 Probiere verschiedene Werte aus und entscheide, welche Lautstärke zu deinem Haustier passt.
 
-#### ~
+####
+
+## Dein Haustier, deine Ideen!
+
+Dein Haustier kann jetzt erkennen, wann es Zeit zum Schlafen ist. Aber vielleicht hat dein Haustier noch ganz besondere Schlafgewohnheiten?
+
+Lass deiner Kreativität freien Lauf und erweitere dein Programm.
+
+## Dein Haustier, deine Ideen!
+Vielleicht ...
+
+- gähnt dein Haustier, bevor es einschläft.
+- zeigt dein Haustier eine kleine Animation, während es träumt.
+- schnarcht dein Haustier mal laut und mal leise.
+- freut sich dein Haustier, wenn es wieder aufwacht.
+- erschrickt dein Haustier, wenn es im Schlaf geschüttelt wird.
+- möchte dein Haustier mit einem besonderen Geräusch geweckt werden.
+
+Entdecke dazu auch neue Blöcke in den verschiedenen Kategorien. Einige zusätzliche Blöcke stehen dir nun zur Verfügung.
+
+Überlege dir:
+- **WAS** soll dein Haustier machen?
+- **WANN** soll es das machen?
+
+Programmiere deine eigenen Ideen und probiere sie aus!
+
+```ghost
+basic.showIcon(IconNames.Happy)
+basic.showString("Zzz")
+basic.clearScreen()
+basic.pause(1000)
+music.setVolume(100)
+soundExpression.yawn.playUntilDone()
+soundExpression.happy.playUntilDone()
+input.onGesture(Gesture.Shake, function () {})
+input.onSound(DetectedSound.Loud, function () {})
+input.soundLevel()
+input.onButtonPressed(Button.A, function () {})
+randint(0, 255)
+for (let index = 0; index < 4; index++) {}
+if (true) {}
+```
