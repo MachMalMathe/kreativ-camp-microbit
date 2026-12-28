@@ -3,13 +3,20 @@
     "version": "0.0.1",
     "description": "Mein digitales Haustier",
     "dependencies": {
-        "core": "*"
+        "core": "*",
+        "radio": "*",
+        "microphone": "*"
     },
     "files": [
+        "main.ts",
         "README.md",
-        "haustier.md"
-        "haustier2.md"
+        "haustier.md",
+        "haustier2.md",
         "haustier3.md"
     ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "blocksprj",
     "public": true
 }
