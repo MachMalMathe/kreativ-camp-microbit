@@ -14,9 +14,13 @@
         "haustier2.md",
         "haustier3.md"
     ],
+    "public": true,
+    "targetVersions": {
+        "target": "9.0.13",
+        "targetId": "microbit"
+    },
     "supportedTargets": [
         "microbit"
     ],
-    "preferredEditor": "blocksprj",
-    "public": true
+    "preferredEditor": "tsprj"
 }
