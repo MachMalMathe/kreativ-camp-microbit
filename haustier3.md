@@ -1,4 +1,5 @@
-# Mein digitales Haustier – Teil 3
+# Mein digitales Haustier – Hunger
+### @explicitHints true
 
 ## Dein Haustier bekommt Hunger
 Schlafen allein reicht deinem Haustier nicht. Es braucht auch regelmäßig etwas zu essen.
@@ -280,52 +281,79 @@ input.onButtonPressed(Button.A, function () {
     }
 })
 ```
+## Programmieren: Welche Bedingung soll überprüft werden?
+Jetzt musst du dem micro:bit noch mitteilen, **WAS** er überprüfen soll.
+
+Deine Bedingung lautet: **Der Hungerwert ist kleiner als 0.**
+
+Der micro:bit soll also auf seinem Merkzettel nachschauen und die dort notierte Zahl mit der Zahl 0 vergleichen.
+
+Nutze dafür den Vergleichsblock ``||logic:0 = 0||`` und den Block ``||variables:Hunger||``.
+
+Versuche zunächst, die Bedingung selbst zusammenzusetzen.
+
+#### ~ tutorialhint
+Setze den Block ``||variables:Hunger||`` auf die linke Seite des Vergleichsblocks. Auf der rechten Seite steht die Zahl 0.
+
+Ändere das Gleichheitszeichen (=) zum Kleiner-als-Zeichen (<).
+
+Ziehe anschließend den gesamten Vergleichsblock in die passende Öffnung deiner Wenn-dann-Kiste.
+
+```blocks
+let Hunger = 0
+input.onButtonPressed(Button.A, function () {
+    Hunger += -2
+    if (Hunger < 0) {
+
+    }
+})
+```
 
 ####
-## Programmieren: Dein Haustier ist satt
-**Wenn der Hungerwert kleiner als 0**, soll er die **Zahl ausradieren** und stattdessen eine **0** aufschreiben.
 
-Überlege: Benötigst du dafür den Block zum **Setzen** oder zum **Verändern** einer Variable?
+## Programmieren: Was soll passieren, wenn die Bedingung erfüllt ist?
+Der micro:bit kann nun überprüfen, ob auf seinem Merkzettel eine Zahl steht, die kleiner als 0 ist.
+
+Jetzt musst du ihm noch mitteilen, **WAS er tun soll, WENN die Bedingung erfüllt ist**.
+
+In diesem Fall soll der micro:bit die Zahl auf seinem Merkzettel **ausradieren** und stattdessen eine 0 aufschreiben.
+
+Überlege:
+- Benötigst du dafür den Block zum **Setzen=ausradieren** oder zum **Verändern=rechnen** einer Variable?
+- An welcher Stelle musst du diesen Block einfügen, damit die Anweisung nur dann ausgeführt wird, wenn die Bedingung erfüllt ist?
+
 Versuche zunächst, selbst eine Lösung zu programmieren.
 
-### ~ tutorialhint
-Nutze den Vergleichsblock ``||logic:0 = 0||`` und den Block ``||variables:Hunger||``, um zu überprüfen, ob der Hungerwert kleiner als 0 ist.
+#### ~ tutorialhint
+Es spielt keine Rolle, welche Zahl gerade auf dem Merkzettel steht. Der micro:bit soll die bisherige Zahl durch eine 0 er**setzen**.
 
-Wenn die Bedingung erfüllt ist, soll der micro:bit die Zahl auf seinem Merkzettel ausradieren und stattdessen eine 0 aufschreiben.
+Nutze deshalb den Block ``||variables:setze Hunger auf 0||``.
 
-Überlege: Benötigst du dafür den Block zum Setzen oder zum Verändern einer Variable?
+Ziehe diesen Block in die Wenn-dann-Kiste. So wird die Anweisung nur dann ausgeführt, wenn der Hungerwert tatsächlich kleiner als 0 ist.
 
 ```blocks
 let Hunger = 0
-input.onButtonPressed(Button.B, function () {
+input.onButtonPressed(Button.A, function () {
     Hunger += -2
     if (Hunger < 0) {
         Hunger = 0
     }
 })
 ```
-```blocks
-let Hunger = 0
-input.onButtonPressed(Button.B, function () {
-    Hunger += -2
-    if (Hunger < 0) {
-        Hunger = 0
-    }
-})
-```
+
+#### 
+
 ## Probiere es aus!
-Verbinde den micro:bit und lade dein Programm herunter.
+Lade dein Programm auf den micro:bit herunter.
+Warte, bis dein Haustier etwas Hunger hat. **Füttere es mit Knopf A** und frage seinen **Hungerwert mit Knopf B** ab.
 
-Warte, bis dein Haustier etwas Hunger hat, und füttere es mehrmals hintereinander.
+Überlege zunächst und überprüfe anschließend deine Vermutungen:
 
-Überprüfe dabei immer wieder, welche Zahl auf dem Merkzettel steht.
-
-- Was passiert, wenn dein Haustier einen Hungerwert von 1 hat und du es fütterst?
+- Was passiert, wenn der Hungerwert 5 beträgt und du dein Haustier einmal fütterst?
+- Was passiert, wenn der Hungerwert 1 beträgt und du dein Haustier einmal fütterst?
 - Was passiert, wenn du dein Haustier fütterst, obwohl es bereits satt ist?
-- Kann der Hungerwert noch kleiner als 0 werden?
 
-Kannst du mithilfe deiner Wenn-dann-Kiste erklären, warum der Hungerwert jetzt nicht mehr kleiner als 0 werden kann?
-  
+Kannst du mithilfe der Wenn-dann-Kiste erklären, warum nach dem Füttern keine Zahl kleiner als 0 auf dem Merkzettel stehen bleibt?
 
 ## Dein Haustier meldet sich
 Bisher musst du selbst nachschauen, ob dein Haustier Hunger hat.
@@ -333,26 +361,109 @@ Bisher musst du selbst nachschauen, ob dein Haustier Hunger hat.
 Ein echtes Haustier macht sich aber auch bemerkbar, wenn es hungrig ist.
 Der micro:bit soll deshalb selbst auf seinem Merkzettel nachschauen und abhängig von der dort notierten Zahl entscheiden, welches Gesicht er anzeigt.
 
-## Programmieren: Hunger selbst erkennen
+## Dein Haustier erkennt seinen Hunger
+Bisher musst du Knopf B drücken, um herauszufinden, wie hungrig dein Haustier gerade ist.
+Dein Haustier soll dir aber auch von selbst zeigen können, wenn es Hunger hat.
 
-- Wenn der Hungerwert größer als 5 ist, soll dein Haustier ein trauriges Gesicht zeigen.
-- Sonst soll dein Haustier ein glückliches Gesicht zeigen.
+Wir legen dafür Folgendes fest:
+- **Wenn der Hungerwert größer als 5** ist, soll dein Haustier ein **trauriges Gesicht** zeigen.
+- **Sonst** soll dein Haustier ein **glückliches Gesicht** zeigen.
 
-Überlege, welche Blöcke du benötigst und wie du sie anordnen musst, damit der micro:bit immer wieder überprüft, wie hungrig dein Haustier gerade ist.
+## Programmieren: Wann soll der Hungerwert überprüft werden?
 
-Versuche zunächst, selbst eine Lösung zu programmieren.
+Dein Haustier soll **selbstständig** erkennen, ob es hungrig ist. Du sollst dafür nicht erst einen Knopf drücken müssen.
 
-### ~ tutorialhint
+Überlege:
+- **Welche Kiste** benötigst du, damit der micro:bit **immer wieder** überprüft, wie hungrig dein Haustier gerade ist?
+- **Welche Kiste** benötigst du, damit dein Haustier **abhängig von seinem Hungerwert zwei unterschiedliche Gesichter zeigen kann**?
 
-Nutze dafür eine ``||logic:wenn dann sonst||`` Kiste.
+Versuche zunächst, die beiden Kisten selbst anzuordnen.
 
-Unter ``||logic:Logik||`` findest du den Vergleichsblock ``||logic:0 = 0||``.
+#### ~ tutorialhint
+Erstelle eine neue Auftragskiste ``||basic:dauerhaft||``, damit dein Haustier **selbstständig immer wieder** den Hungerwert überprüft.
 
-Setze den Block ``||variables:Hunger||`` auf die linke Seite und die Zahl 5 auf die rechte Seite. Wähle das Größer-als-Zeichen aus.
+Nutze anschließend die Kiste ``||logic:wenn dann sonst||``.
+Ziehe die Wenn-dann-sonst-Kiste in die Dauerhaft-Kiste. So wird die Bedingung **immer wieder** überprüft.
 
-Überlege, in welchen Bereich der Wenn-dann-sonst-Kiste du das traurige und in welchen du das glückliche Gesicht einfügen musst.
+```blocks
+basic.forever(function () {
+    if (true) {
 
-Damit der micro:bit die Bedingung immer wieder überprüft, benötigst du eine neue Auftragskiste ``||basic:dauerhaft||``. Ziehe deine Wenn-dann-sonst-Kiste hinein.
+    } else {
+
+    }
+})
+```
+
+####
+
+## Programmieren: Welche Bedingung soll überprüft werden?
+Jetzt musst du dem micro:bit mitteilen, **WAS** er überprüfen soll.
+
+Deine Bedingung lautet: **Der Hungerwert ist größer als 5.**
+Der micro:bit soll also auf seinem Merkzettel nachschauen und die dort notierte Zahl mit der Zahl 5 vergleichen.
+
+Nutze dafür den Vergleichsblock ``||logic:0 = 0||`` und den Block ``||variables:Hunger||``.
+Versuche zunächst, die Bedingung selbst zusammenzusetzen.
+
+#### ~ tutorialhint
+Setze den Block ``||variables:Hunger||`` auf die linke Seite des Vergleichsblocks und die Zahl 5 auf die rechte Seite.
+
+Ändere das Gleichheitszeichen (=) zum Größer-als-Zeichen (>).
+
+Ziehe anschließend den gesamten Vergleichsblock in die passende Öffnung deiner Wenn-dann-sonst-Kiste.
+
+```blocks
+let Hunger = 0
+basic.forever(function () {
+    if (Hunger > 5) {
+
+    } else {
+
+    }
+})
+```
+#### 
+
+## Programmieren: Was passiert, wenn die Bedingung erfüllt ist?
+Der micro:bit kann nun überprüfen, ob der Hungerwert größer als 5 ist.
+
+**Wenn die Bedingung erfüllt ist**, soll dein Haustier ein trauriges Gesicht zeigen.
+
+Überlege:
+- Welchen Block benötigst du, um ein trauriges Gesicht anzuzeigen?
+- An welcher Stelle musst du diesen Block einfügen, damit das traurige Gesicht nur dann angezeigt wird, wenn die Bedingung erfüllt ist?
+
+#### ~ tutorialhint
+Unter ``||basic:Grundlagen||`` findest du den Block ``||basic:zeige Symbol||``. Du kannst mit dem Block ``||basic:zeige LEDs||`` auch ein eigenes Gesicht erstellen.
+
+Wähle ein trauriges Gesicht aus und ziehe den Block in den Dann-Bereich deiner Wenn-dann-sonst-Kiste.
+
+```blocks
+let Hunger = 0
+basic.forever(function () {
+    if (Hunger > 5) {
+        basic.showIcon(IconNames.Sad)
+    } else {
+
+    }
+})
+```
+#### 
+
+## Programmieren: Was passiert, wenn die Bedingung nicht erfüllt ist?
+**Wenn der Hungerwert nicht größer als 5** ist, soll dein Haustier ein **glückliches Gesicht** zeigen.
+
+Dafür gibt es in deiner Wenn-dann-sonst-Kiste den **Sonst-Bereich**.
+
+Die Anweisungen in diesem Bereich werden nur dann ausgeführt, wenn die Bedingung nicht erfüllt ist.
+
+Ergänze dein Programm so, dass dein Haustier ein glückliches Gesicht zeigt, wenn es nicht zu hungrig ist.
+
+#### ~ tutorialhint
+Nutze erneut den Block ``||basic:zeige Symbol||`` und wähle diesmal ein glückliches Gesicht aus. Du kannst mit dem Block ``||basic:zeige LEDs||`` auch ein eigenes Gesicht erstellen.
+
+Ziehe den Block in den Sonst-Bereich deiner Wenn-dann-sonst-Kiste.
 
 ```blocks
 let Hunger = 0
@@ -363,19 +474,28 @@ basic.forever(function () {
         basic.showIcon(IconNames.Happy)
     }
 })
-``` 
+```
 
+####
 
 ## Probiere es aus!
-Dein Haustier hat jetzt eigene Bedürfnisse.
+Überlege zunächst, welches Gesicht dein Haustier bei den folgenden Hungerwerten anzeigen müsste:
+- Hungerwert 0
+- Hungerwert 4
+- Hungerwert 5
+- Hungerwert 6
+- Hungerwert 10
 
-- Was passiert, wenn du dein Haustier längere Zeit nicht fütterst?
-- Was passiert, wenn du ein hungriges Haustier fütterst?
+Lade anschließend dein Programm auf den micro:bit herunter und überprüfe deine Vermutungen.
 
-Überprüfe, ob sich dein Haustier so verhält, wie du es programmiert hast.
+Warte, bis dein Haustier traurig schaut, und füttere es anschließend.
+
+Kannst du erklären, warum dein Haustier wieder glücklich schaut, sobald sein Hungerwert nicht mehr größer als 5 ist?
+
+Was würde passieren, wenn sich deine Wenn-dann-sonst-Kiste nicht in einer Dauerhaft-Kiste, sondern in der Beim-Start-Kiste befinden würde?
 
 ## Dein Haustier hat weitere Bedürfnisse
-Du hast gelernt, wie sich der micro:bit mithilfe von Variablen Informationen merken kann.
+Du hast gelernt, wie sich der micro:bit mithilfe von **Variablen** Informationen merken kann.
 
 Für jede Information, die sich der micro:bit merken soll, kannst du einen eigenen Merkzettel anlegen. Jeder Merkzettel hat einen eigenen Namen und speichert einen eigenen Wert.
 
@@ -411,13 +531,7 @@ let Durst = 0
 Durst += 1
 Durst += -1
 basic.showNumber(Durst)
-input.temperature()
-input.lightLevel()
-input.onGesture(Gesture.Shake, function () {})
-input.onButtonPressed(Button.A, function () {})
-input.onButtonPressed(Button.B, function () {})
-input.onButtonPressed(Button.AB, function () {})
-input.onLogoEvent(TouchButtonEvent.Touched, function () {})
+basic.showString("Hallo")
 basic.showIcon(IconNames.Happy)
 basic.showLeds(`
     . . . . .
@@ -426,15 +540,68 @@ basic.showLeds(`
     . . . . .
     . . . . .
     `)
+basic.clearScreen()
 basic.pause(1000)
 basic.forever(function () {})
+
+input.temperature()
+input.lightLevel()
+input.soundLevel()
+input.setSoundThreshold(SoundThreshold.Loud, 128)
+input.onSound(DetectedSound.Loud, function () {})
+input.onGesture(Gesture.Shake, function () {})
+input.onButtonPressed(Button.A, function () {})
+input.onButtonPressed(Button.B, function () {})
+input.onButtonPressed(Button.AB, function () {})
+input.onLogoEvent(TouchButtonEvent.Touched, function () {})
+input.onPinPressed(TouchPin.P0, function () {})
+input.buttonIsPressed(Button.A)
+input.logoIsPressed()
+
+for (let index = 0; index < 4; index++) {}
+for (let i = 0; i <= 4; i++) {}
+while (true) {}
+loops.everyInterval(1000, function () {})
+
 if (Durst > 5) {
 
 } else {
 
 }
-soundExpression.sad.playUntilDone()
+randint(0, 10)
+
+soundExpression.giggle.playUntilDone()
 soundExpression.happy.playUntilDone()
+soundExpression.hello.playUntilDone()
+soundExpression.mysterious.playUntilDone()
+soundExpression.sad.playUntilDone()
+soundExpression.slide.playUntilDone()
+soundExpression.soaring.playUntilDone()
+soundExpression.spring.playUntilDone()
+soundExpression.twinkle.playUntilDone()
 soundExpression.yawn.playUntilDone()
+soundExpression.happy.play()
+
+music.play(music.stringPlayable("C D E F G A B C5 ", 120), music.PlaybackMode.UntilDone)
+music.play(music.builtInPlayableMelody(Melodies.BaDing), music.PlaybackMode.UntilDone)
+music.play(music.tonePlayable(262, music.beat(BeatFraction.Whole)), music.PlaybackMode.UntilDone)
+music.play(music.createSoundExpression(WaveShape.Sine, 5000, 0, 255, 0, 500, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.UntilDone)
+music.playTone(262, music.beat(BeatFraction.Whole))
+music.ringTone(262)
+music.rest(music.beat(BeatFraction.Whole))
+music.setVolume(127)
+music.volume()
+music.stopAllSounds()
+music.changeTempoBy(20)
+music.setTempo(120)
+music.tempo()
+music.beat(BeatFraction.Whole)
+music.noteFrequency(Note.C)
+music.beginMelody(music.builtInMelody(Melodies.Entertainer), MelodyOptions.Once)
+music.stopMelody(MelodyStopOptions.All)
+music.onEvent(MusicEvent.MelodyNotePlayed, function () {})
+music.setBuiltInSpeakerEnabled(true)
+music.isSoundPlaying()
 ```
+
 
